@@ -127,12 +127,18 @@ export default function ContentList({ resourceKey, resourceConfig, fetchFn }) {
       );
     }
     if (resourceKey === 'articles') {
+      const categoryLabelMap = Object.fromEntries(
+        CONTENT_CATEGORIES.map((c) => (typeof c === 'string' ? [c, c] : [c.value, c.label]))
+      );
       cols.push(
         columnHelper.accessor('category', {
           header: 'Category',
-          cell: (info) => (
-            <span className="text-sm text-gray-500">{info.getValue() || '—'}</span>
-          ),
+          cell: (info) => {
+            const val = info.getValue();
+            return (
+              <span className="text-sm text-gray-500">{categoryLabelMap[val] || val || '—'}</span>
+            );
+          },
         })
       );
     }

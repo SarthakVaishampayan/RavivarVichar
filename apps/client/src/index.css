@@ -48,7 +48,7 @@
 
   /* ─── Navbar ─── */
   .nav-link {
-    @apply text-nav uppercase tracking-[1px] text-ink-secondary transition-colors duration-300 hover:text-primary-500;
+    @apply text-nav font-medium uppercase tracking-[1px] text-black transition-colors duration-300 hover:text-primary-500;
   }
 
   /* ─── Inputs ─── */

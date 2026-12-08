@@ -48,7 +48,7 @@ export default function Navbar() {
               to={item.path}
               className={clsx(
                 'nav-link',
-                location.pathname === item.path && 'text-primary-500'
+                location.pathname === item.path && '!text-primary-500'
               )}
             >
               {item.label}
@@ -71,8 +71,8 @@ export default function Navbar() {
                 key={item.path}
                 to={item.path}
                 className={clsx(
-                  'text-xl font-medium text-ink-primary hover:text-primary-500 transition-colors',
-                  location.pathname === item.path && 'text-primary-500'
+                  'text-xl font-medium text-black hover:text-primary-500 transition-colors',
+                  location.pathname === item.path && '!text-primary-500'
                 )}
               >
                 {item.label}

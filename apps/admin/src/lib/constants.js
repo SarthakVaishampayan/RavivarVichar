@@ -133,12 +133,13 @@ export const NAV_ITEMS = [
 ];
 
 // The 7 canonical content types. The stored `value` is what the public site's
-// sections match on (e.g. category === 'Interview' feeds the Talks tab; the
-// value is kept as 'Interview' for existing data, only the label is 'Talks').
+// sections match on (e.g. category === 'Interview' feeds the Talks tab, and
+// category === 'Success Stories' feeds the Stories tab; stored values are kept
+// for existing data, only the labels are 'Talks' and 'Stories').
 export const ARTICLE_CATEGORIES = [
   { value: 'Articles', label: 'Articles' },
   { value: 'Research', label: 'Research & Reports' },
-  { value: 'Success Stories', label: 'Success Stories' },
+  { value: 'Success Stories', label: 'Stories' },
   { value: 'Vishleshan', label: 'Vishleshan' },
   { value: 'Aangan', label: 'Aangan' },
   { value: 'Interview', label: 'Talks' },
@@ -152,7 +153,7 @@ export const HOMEPAGE_SECTIONS = [
   { key: 'hero', label: 'Hero Banner' },
   { key: 'impactStats', label: 'Impact Stats' },
   { key: 'programs', label: 'What We Do' },
-  { key: 'research', label: 'Success Stories' },
+  { key: 'research', label: 'Stories' },
   { key: 'partners', label: 'Partners' },
   { key: 'recognitions', label: 'Recognitions' },
   { key: 'testimonials', label: 'Testimonials' },

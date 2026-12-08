@@ -15,7 +15,7 @@ const footerLinks = {
   'Articles': [
     { label: 'Articles', path: '/articles#articles' },
     { label: 'Research & Reports', path: '/articles#research-reports' },
-    { label: 'Success Stories', path: '/articles#success-stories' },
+    { label: 'Stories', path: '/articles#stories' },
     { label: 'Vishleshan', path: '/articles#vishleshan' },
     { label: 'Aangan', path: '/articles#aangan' },
   ],

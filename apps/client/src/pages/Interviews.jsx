@@ -14,13 +14,14 @@ const categoryColors = {
   'Impact Story': 'bg-blue-50 text-blue-600',
   'Policy Brief': 'bg-red-50 text-red-500',
   'Opinion': 'bg-purple-50 text-purple-600',
+  'Stories': 'bg-emerald-50 text-emerald-600',
   'Success Stories': 'bg-emerald-50 text-emerald-600',
   'Interview': 'bg-amber-50 text-amber-600',
   'Podcast': 'bg-orange-50 text-orange-600',
 };
 
-// Stored category values are shown on cards; 'Interview' displays as "Talks".
-const categoryLabel = { 'Interview': 'Talks' };
+// Stored category values are shown on cards; 'Interview' displays as "Talks" and 'Success Stories' as "Stories".
+const categoryLabel = { 'Interview': 'Talks', 'Success Stories': 'Stories' };
 
 export default function Interviews() {
   const [articles, setArticles] = useState([]);

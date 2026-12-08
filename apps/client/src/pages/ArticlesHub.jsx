@@ -10,7 +10,7 @@ import { Search, ArrowRight, Calendar, Tag, FileText, BarChart3, Star, Clock, Ey
 const sections = [
   { id: 'articles', label: 'Articles', icon: FileText },
   { id: 'research-reports', label: 'Research & Reports', icon: BarChart3 },
-  { id: 'success-stories', label: 'Success Stories', icon: Star },
+  { id: 'stories', label: 'Stories', icon: Star },
   { id: 'vishleshan', label: 'Vishleshan', icon: LineChart },
   { id: 'aangan', label: 'Aangan', icon: Home },
 ];
@@ -21,7 +21,7 @@ const sections = [
 const sectionCategoryMap = {
   'Articles': ['Articles', 'General', 'Case Study', 'Explainer', 'News', 'Opinion', 'Impact Story', 'Policy Brief'],
   'Research & Reports': ['Research'],
-  'Success Stories': ['Success Stories'],
+  'Stories': ['Stories', 'Success Stories'],
   'Vishleshan': ['Vishleshan'],
   'Aangan': ['Aangan'],
 };
@@ -33,19 +33,20 @@ const categoryColors = {
   'Impact Story': 'bg-blue-50 text-blue-600',
   'Policy Brief': 'bg-red-50 text-red-500',
   'Opinion': 'bg-purple-50 text-purple-600',
+  'Stories': 'bg-emerald-50 text-emerald-600',
   'Success Stories': 'bg-emerald-50 text-emerald-600',
   'Interview': 'bg-amber-50 text-amber-600',
   'Vishleshan': 'bg-cyan-50 text-cyan-600',
   'Aangan': 'bg-rose-50 text-rose-600',
 };
 
-// Stored category values are shown on cards; 'Interview' displays as "Talks".
-const categoryLabel = { 'Interview': 'Talks' };
+// Stored category values are shown on cards; 'Interview' displays as "Talks" and 'Success Stories' as "Stories".
+const categoryLabel = { 'Interview': 'Talks', 'Success Stories': 'Stories' };
 
 const sectionHeadings = {
   'Articles': { label: 'ARTICLES', title: 'Latest Articles & Insights', description: 'Thought-provoking pieces on rural development, community stories, and sector analysis.' },
   'Research & Reports': { label: 'RESEARCH & REPORTS', title: 'Data-Driven Research', description: 'In-depth studies and policy recommendations grounded in field research across Central India.' },
-  'Success Stories': { label: 'SUCCESS STORIES', title: 'Real Stories, Real Impact', description: 'Inspiring journeys of individuals and communities transforming their lives through grassroots enterprise and leadership.' },
+  'Stories': { label: 'STORIES', title: 'Real Stories, Real Impact', description: 'Inspiring journeys of individuals and communities transforming their lives through grassroots enterprise and leadership.' },
   'Vishleshan': { label: 'VISHLESHAN', title: 'In-Depth Analysis', description: 'Analytical deep dives on the policies, trends, and ground realities shaping rural development.' },
   'Aangan': { label: 'AANGAN', title: 'Stories from the Aangan', description: 'Community voices, everyday stories, and moments from the aangan — the heart of rural life.' },
 };
@@ -73,10 +74,11 @@ export default function ArticlesHub() {
     fetchArticles();
   }, []);
 
-  // Handle hash on page load for scroll-to-section
+  // Handle hash on page load for scroll-to-section (keep #success-stories alias working)
   useEffect(() => {
     if (!loading && location.hash) {
-      const id = location.hash.replace('#', '');
+      const rawId = location.hash.replace('#', '');
+      const id = rawId === 'success-stories' ? 'stories' : rawId;
       const section = sections.find((s) => s.id === id);
       if (section) {
         setActiveSection(section.label);

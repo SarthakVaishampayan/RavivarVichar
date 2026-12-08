@@ -134,8 +134,8 @@ export default function SearchBar() {
   return (
     <div className="relative" ref={dropdownRef}>
       {/* Search Input */}
-      <div className="relative flex items-center">
-        <Search size={18} className="absolute left-3.5 text-ink-secondary/60 pointer-events-none" />
+      <div className="relative flex items-center group">
+        <Search size={18} className="absolute left-3.5 text-black group-focus-within:text-primary-500 pointer-events-none transition-colors duration-300" />
         <input
           ref={inputRef}
           type="text"
@@ -144,7 +144,7 @@ export default function SearchBar() {
           onKeyDown={handleKeyDown}
           onFocus={() => { if (results.length > 0) setOpen(true); }}
           placeholder="Search articles, events..."
-          className="w-full lg:w-[320px] pl-10 pr-9 py-2.5 text-sm bg-gray-50 border border-gray-200 rounded-input text-ink-primary placeholder-ink-secondary/50 focus:outline-none focus:ring-2 focus:ring-primary-400/20 focus:border-primary-400 transition-all duration-300"
+          className="w-full lg:w-[320px] pl-10 pr-9 py-2.5 text-sm bg-white border border-black rounded-input text-black placeholder:text-black placeholder:opacity-100 focus:outline-none focus:ring-2 focus:ring-primary-400/20 focus:border-primary-400 transition-all duration-300"
           aria-label="Search"
         />
         {loading ? (
@@ -152,7 +152,7 @@ export default function SearchBar() {
         ) : query ? (
           <button
             onClick={clearSearch}
-            className="absolute right-3.5 text-ink-secondary/50 hover:text-ink-secondary transition-colors"
+            className="absolute right-3.5 text-black hover:text-primary-500 transition-colors"
             aria-label="Clear search"
           >
             <X size={16} />

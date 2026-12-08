@@ -11,7 +11,7 @@ export default function FeaturedResearch({ bgClass = 'bg-surface-white' }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get('/articles', { params: { category: 'Success Stories', status: 'published', limit: 3, sort: '-createdAt' } })
+    api.get('/articles', { params: { category: 'Success Stories,Stories', status: 'published', limit: 3, sort: '-createdAt' } })
       .then(({ data }) => {
         if (data.data && data.data.length > 0) {
           setStories(data.data);
@@ -27,7 +27,7 @@ export default function FeaturedResearch({ bgClass = 'bg-surface-white' }) {
     <section className={`section-lg ${bgClass} section-separator`}>
       <div className="container-site">
         <SectionHeading
-          label="Success Stories"
+          label="Stories"
           title="Real Stories, Real Impact"
           description="Inspiring journeys of individuals and communities transforming their lives through our programs."
         />
@@ -90,7 +90,7 @@ export default function FeaturedResearch({ bgClass = 'bg-surface-white' }) {
             </div>
 
             <div className="text-center mt-16">
-              <Button variant="primary" to="/articles/section/success-stories" arrow>
+              <Button variant="primary" to="/articles/section/stories" arrow>
                 View More Stories
               </Button>
             </div>
@@ -98,7 +98,7 @@ export default function FeaturedResearch({ bgClass = 'bg-surface-white' }) {
         ) : (
           <div className="text-center py-12">
             <Quote size={48} className="mx-auto text-gray-300 mb-4" />
-            <p className="text-ink-secondary text-lg">No success stories added yet.</p>
+            <p className="text-ink-secondary text-lg">No stories added yet.</p>
             <p className="text-sm text-ink-secondary/60 mt-1">Add the first story from the admin panel.</p>
           </div>
         )}

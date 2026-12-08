@@ -7,10 +7,17 @@ import Button from '../components/shared/Button';
 import api from '../lib/axios';
 import { ArrowLeft, ArrowRight, Calendar, Tag, Clock, Eye, Star } from 'lucide-react';
 
+const storiesSectionConfig = {
+  label: 'Stories',
+  title: 'All Stories',
+  description: 'Inspiring journeys of individuals and communities transforming their lives through grassroots enterprise and leadership.',
+};
+
 const sectionConfig = {
   'articles': { label: 'Articles', title: 'All Articles', description: 'Thought-provoking pieces on rural development, community stories, and sector analysis.' },
   'research-reports': { label: 'Research & Reports', title: 'All Research & Reports', description: 'In-depth studies and policy recommendations grounded in field research across Central India.' },
-  'success-stories': { label: 'Success Stories', title: 'All Success Stories', description: 'Inspiring journeys of individuals and communities transforming their lives through grassroots enterprise and leadership.' },
+  'stories': storiesSectionConfig,
+  'success-stories': storiesSectionConfig,
   'vishleshan': { label: 'Vishleshan', title: 'All Vishleshan', description: 'Analytical deep dives on the policies, trends, and ground realities shaping rural development.' },
   'aangan': { label: 'Aangan', title: 'All Aangan', description: 'Community voices, everyday stories, and moments from the aangan — the heart of rural life.' },
 };
@@ -20,7 +27,7 @@ const sectionCategoryMap = {
   // kept so older content that pre-dates the consolidation stays visible.
   'Articles': ['Articles', 'General', 'Case Study', 'Explainer', 'News', 'Opinion', 'Impact Story', 'Policy Brief'],
   'Research & Reports': ['Research'],
-  'Success Stories': ['Success Stories'],
+  'Stories': ['Stories', 'Success Stories'],
   'Vishleshan': ['Vishleshan'],
   'Aangan': ['Aangan'],
 };
@@ -32,14 +39,15 @@ const categoryColors = {
   'Impact Story': 'bg-blue-50 text-blue-600',
   'Policy Brief': 'bg-red-50 text-red-500',
   'Opinion': 'bg-purple-50 text-purple-600',
+  'Stories': 'bg-emerald-50 text-emerald-600',
   'Success Stories': 'bg-emerald-50 text-emerald-600',
   'Interview': 'bg-amber-50 text-amber-600',
   'Vishleshan': 'bg-cyan-50 text-cyan-600',
   'Aangan': 'bg-rose-50 text-rose-600',
 };
 
-// Stored category values are shown on cards; 'Interview' displays as "Talks".
-const categoryLabel = { 'Interview': 'Talks' };
+// Stored category values are shown on cards; 'Interview' displays as "Talks" and 'Success Stories' as "Stories".
+const categoryLabel = { 'Interview': 'Talks', 'Success Stories': 'Stories' };
 
 export default function ArticlesSection() {
   const { sectionId } = useParams();

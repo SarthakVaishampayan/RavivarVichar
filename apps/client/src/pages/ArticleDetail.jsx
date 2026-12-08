@@ -48,9 +48,12 @@ const ShareButton = ({
 
 // Categories that belong to the "Articles" group (all other categories are their own group)
 const ARTICLE_GROUP = ['General', 'Case Study', 'Explainer', 'News', 'Opinion', 'Impact Story', 'Policy Brief'];
+const STORIES_GROUP = ['Stories', 'Success Stories'];
+const categoryLabel = { 'Interview': 'Talks', 'Success Stories': 'Stories' };
 
 const getCategoryGroup = (category) => {
   if (ARTICLE_GROUP.includes(category)) return ARTICLE_GROUP;
+  if (STORIES_GROUP.includes(category)) return STORIES_GROUP;
   return category ? [category] : ARTICLE_GROUP;
 };
 
@@ -285,14 +288,14 @@ export default function ArticleDetail() {
                   {article.title}
                 </h1>
                 <span className="inline-block text-xs font-semibold px-3 py-1.5 rounded-full bg-primary-50 text-primary-600 whitespace-nowrap">
-                  {article.category}
+                  {categoryLabel[article.category] || article.category}
                 </span>
               </div>
               {article.additionalCategories?.length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-3">
                   {article.additionalCategories.map((cat, i) => (
                     <span key={i} className="inline-block text-xs font-medium px-3 py-1.5 rounded-full bg-surface-section text-ink-secondary border border-gray-100">
-                      {cat}
+                      {categoryLabel[cat] || cat}
                     </span>
                   ))}
                 </div>
@@ -454,7 +457,7 @@ export default function ArticleDetail() {
             <div className="container-content">
               <div className="max-w-3xl mx-auto flex flex-wrap gap-3">
                 {article.tags.map((tag) => (
-                  <span key={tag} className="text-sm px-4 py-2 rounded-full bg-surface-section text-ink-secondary border border-gray-100">#{tag}</span>
+                  <span key={tag} className="text-sm px-4 py-2 rounded-full bg-surface-section text-ink-secondary border border-gray-100">#{categoryLabel[tag] || tag}</span>
                 ))}
               </div>
             </div>
@@ -468,7 +471,7 @@ export default function ArticleDetail() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {relatedArticles.map((a) => (
                   <Link key={a._id} to={`/articles/${a.slug}`} className="card-hover p-6">
-                    <span className="text-xs font-semibold text-primary-500">{a.category}</span>
+                    <span className="text-xs font-semibold text-primary-500">{categoryLabel[a.category] || a.category}</span>
                     <h3 className="text-lg font-bold font-heading text-ink-primary mt-2 group-hover:text-primary-500 transition-colors line-clamp-2">{a.title}</h3>
                     <span className="text-sm text-ink-secondary mt-2 block">{formattedDate}</span>
                   </Link>
