@@ -238,25 +238,14 @@ const makeSlug = (text = '') => {
 };
 
 const PermalinkInput = ({ title, slug, isPublished = false, onChange }) => {
-  const userEditedRef = useRef(false);
   const initialSlugRef = useRef(slug);
 
-  // Auto-generate from the title while in draft mode and untouched
-  useEffect(() => {
-    if (!isPublished && !userEditedRef.current && title) {
-      onChange(makeSlug(title));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [title, isPublished]);
-
   const handleManualChange = (val) => {
-    userEditedRef.current = true;
     onChange(val);
   };
 
   const handleRegenerate = () => {
-    userEditedRef.current = false;
-    onChange(makeSlug(title));
+    if (title) onChange(makeSlug(title));
   };
 
   const hasChangedFromInitial = isPublished && initialSlugRef.current && slug !== initialSlugRef.current;
@@ -265,13 +254,9 @@ const PermalinkInput = ({ title, slug, isPublished = false, onChange }) => {
     <div className="-mt-3">
       <div className="flex items-center justify-between">
         <label className="text-xs text-gray-400 font-medium">Permalink (URL Slug)</label>
-        {isPublished ? (
+        {isPublished && (
           <span className="text-[11px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200" title="Permalink is locked to protect live shared links and SEO ranking">
             🔒 Locked (Published)
-          </span>
-        ) : (
-          <span className="text-[11px] font-medium text-primary-600 bg-primary-50 px-2 py-0.5 rounded border border-primary-200">
-            Auto-syncing with title
           </span>
         )}
       </div>
@@ -282,16 +267,16 @@ const PermalinkInput = ({ title, slug, isPublished = false, onChange }) => {
           value={slug || ''}
           onChange={(e) => handleManualChange(e.target.value)}
           onBlur={() => { if (slug) onChange(makeSlug(slug)); }}
-          placeholder="auto-generated from title"
+          placeholder="enter-english-url-slug"
           className="w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-mono text-gray-700 outline-none focus:border-primary-400 focus:bg-white"
         />
         <button
           type="button"
           onClick={handleRegenerate}
           className="shrink-0 text-xs font-medium text-primary-500 hover:text-primary-700 transition-colors"
-          title="Regenerate from title"
+          title="Generate from title"
         >
-          ↺ Regenerate
+          ↺ Generate from title
         </button>
       </div>
       {hasChangedFromInitial && (
@@ -300,7 +285,7 @@ const PermalinkInput = ({ title, slug, isPublished = false, onChange }) => {
         </p>
       )}
       <p className="text-[11px] text-gray-400 mt-1">
-        {slug ? `Final URL: /articles/${slug}` : 'Will be generated from the title'}
+        {slug ? `Final URL: /articles/${slug}` : 'Enter a URL slug (e.g. my-article-title)'}
       </p>
     </div>
   );
@@ -453,7 +438,7 @@ export function ArticleEditor() {
                       // categories, surface the existing value instead of an
                       // empty dropdown so it can be kept or changed safely.
                       ...(formData.category &&
-                      !ARTICLE_CATEGORIES.some((c) => (typeof c === 'string' ? c : c.value) === formData.category)
+                        !ARTICLE_CATEGORIES.some((c) => (typeof c === 'string' ? c : c.value) === formData.category)
                         ? [{ value: formData.category, label: `${formData.category} (existing)` }]
                         : []),
                     ]}
