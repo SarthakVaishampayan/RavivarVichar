@@ -438,7 +438,7 @@ export function ArticleEditor() {
                       // categories, surface the existing value instead of an
                       // empty dropdown so it can be kept or changed safely.
                       ...(formData.category &&
-                        !ARTICLE_CATEGORIES.some((c) => (typeof c === 'string' ? c : c.value) === formData.category)
+                      !ARTICLE_CATEGORIES.some((c) => (typeof c === 'string' ? c : c.value) === formData.category)
                         ? [{ value: formData.category, label: `${formData.category} (existing)` }]
                         : []),
                     ]}
